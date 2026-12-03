@@ -1,7 +1,5 @@
 # MiniML Compiler
 
-**BU-CSC 403 Compiler Construction: group term paper**
-*Design and Implementation of a Mini Domain-Specific Compiler for Machine Learning Using Python Code Generation*
 
 MiniML is a small language for describing a machine-learning task in a few
 plain commands. Our compiler translates a MiniML program into a runnable
