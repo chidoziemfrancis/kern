@@ -1,0 +1,18 @@
+# Assignment brief
+Term Paper BU-CSC 403.pdf
+
+# Generated programs
+output/*
+!output/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
