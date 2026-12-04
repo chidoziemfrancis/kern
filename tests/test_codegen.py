@@ -30,8 +30,8 @@ def test_generate_python_has_expected_statements():
     assert "X = data[['a', 'b']]" in code
     assert "y = data['y']" in code
     assert "train_test_split(X, y, test_size=0.5, random_state=42)" in code
-    assert "model = DecisionTreeClassifier(max_depth=3)" in code
-    assert 'print("accuracy:", accuracy)' in code
+    assert "model = DecisionTreeClassifier(max_depth=3, random_state=42)" in code
+    assert 'print(f"Accuracy: {accuracy:.2%}")' in code
     compile(code, "<generated>", "exec")
 
 
@@ -39,7 +39,26 @@ def test_generate_python_logistic_imports():
     code = generate_python(_pipeline("data.csv", model="LOGISTIC_REGRESSION"))
 
     assert "from sklearn.linear_model import LogisticRegression" in code
-    assert "model = LogisticRegression()" in code
+    assert "model = LogisticRegression(random_state=42)" in code
+
+
+def test_generated_program_reports_each_step(tmp_path, capsys):
+    csv = tmp_path / "d.csv"
+    csv.write_text("a,b,y\n" + "".join(f"{i},{i * 2},{'pass' if i % 2 else 'fail'}\n" for i in range(20)))
+    out = tmp_path / "gen.py"
+    write_program(generate_python(_pipeline(str(csv))), out)
+
+    assert run_program(out) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0] == f"Loaded 20 rows and 3 columns from {csv}"
+    assert lines[1:4] == ["Features: a, b", "Target: y", "Training rows: 10, test rows: 10"]
+    assert lines[4].startswith("Model trained: DecisionTreeClassifier(random_state=42)")
+    assert lines[5].startswith("Sample predictions: [")
+    assert lines[6].startswith("Accuracy: ") and lines[6].endswith("%")
+
+
+def test_path_with_braces_is_safe():
+    compile(generate_python(_pipeline("data/{weird}.csv")), "<generated>", "exec")
 
 
 def test_write_program_creates_parent_directories(tmp_path):
@@ -59,7 +78,7 @@ def test_run_program_runs_code_and_relays_output(tmp_path, capsys):
     write_program(generate_python(_pipeline(str(csv))), out)
 
     assert run_program(out) == 0
-    assert "accuracy" in capsys.readouterr().out
+    assert "accuracy" in capsys.readouterr().out.lower()
 
 
 def test_run_program_raises_runtime_error_on_failure(tmp_path):

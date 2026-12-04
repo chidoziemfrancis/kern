@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from miniml.nodes import SUPPORTED_MODELS, Instr, Op
 
+SEED = 42
+
 
 def generate_python(ir: list[Instr]) -> str:
     """Return the full Python source for ``ir``."""
@@ -41,37 +43,48 @@ def _emit(instr: Instr) -> str:
 
     if op is Op.LOAD_CSV:
         (path,) = instr.args
-        return f"data = pd.read_csv({path!r})"
+        return (
+            f"data = pd.read_csv({path!r})\n"
+            f'print(f"Loaded {{len(data)}} rows and {{len(data.columns)}} columns from", {path!r})'
+        )
 
     if op is Op.SELECT_FEATURES:
         (names,) = instr.args
-        return f"X = data[{list(names)!r}]"
+        return f"X = data[{list(names)!r}]\nprint(\"Features:\", {', '.join(names)!r})"
 
     if op is Op.SELECT_TARGET:
         (name,) = instr.args
-        return f"y = data[{name!r}]"
+        return f"y = data[{name!r}]\nprint(\"Target:\", {name!r})"
 
     if op is Op.SPLIT:
         (size,) = instr.args
         return (
             "X_train, X_test, y_train, y_test = "
-            f"train_test_split(X, y, test_size={size!r}, random_state=42)"
+            f"train_test_split(X, y, test_size={size!r}, random_state={SEED})\n"
+            'print(f"Training rows: {len(X_train)}, test rows: {len(X_test)}")'
         )
 
     if op is Op.INIT_MODEL:
         model_name, params = instr.args
         cls = SUPPORTED_MODELS[model_name][1]
         args = ", ".join(f"{name}={_py(value)}" for name, value in params.items())
+        args = f"{args}, random_state={SEED}" if args else f"random_state={SEED}"
         return f"model = {cls}({args})"
 
     if op is Op.FIT:
-        return "model.fit(X_train, y_train)"
+        return 'model.fit(X_train, y_train)\nprint("Model trained:", model)'
 
     if op is Op.PREDICT:
-        return "predictions = model.predict(X_test)"
+        return (
+            "predictions = model.predict(X_test)\n"
+            'print("Sample predictions:", predictions[:5].tolist())'
+        )
 
     if op is Op.EVALUATE:
-        return 'accuracy = accuracy_score(y_test, predictions)\nprint("accuracy:", accuracy)'
+        return (
+            "accuracy = accuracy_score(y_test, predictions)\n"
+            'print(f"Accuracy: {accuracy:.2%}")'
+        )
 
     raise ValueError(f"unknown instruction {instr.op.name}")
 
