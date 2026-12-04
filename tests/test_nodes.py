@@ -1,5 +1,3 @@
-"""Checks on the shared contract (nodes.py and errors.py)."""
-
 from miniml.errors import CompilerError, LexError, ParseError, SemanticError
 from miniml.nodes import (
     SUPPORTED_MODELS, BinOp, Instr, ModelStmt, Number, Op, Program, TargetStmt,

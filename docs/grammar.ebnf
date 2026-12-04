@@ -1,74 +1,25 @@
-(* ======================================================================
-   MiniML grammar (EBNF)                         Term paper section 3.5
-   ======================================================================
+(* MiniML grammar. Statement order is checked by the semantic analyser. *)
 
-   Notation:   =  defines a rule        ,  then (sequence)
-               |  or (choice)           [ ]  optional (0 or 1)
-               { }  repeat (0 or more)  "X"  the literal word/symbol X
+program        = { NL } , "START" , NL , { statement , NL } , "END" , { NL } ;
 
-   Statement ORDER (DATA before FEATURES, TRAIN before PREDICT, ...) is
-   deliberately NOT encoded here. The grammar only says what a valid
-   sentence looks like; whether the sentences make sense together is
-   checked by the semantic analyser. *)
+statement      = data_stmt | features_stmt | target_stmt | split_stmt
+               | model_stmt | "TRAIN" | "PREDICT" | "EVALUATE" ;
 
-
-(* ---------- program structure ---------- *)
-
-program        = { NL } , "START" , NL ,
-                 { statement , NL } ,
-                 "END" , { NL } ;
-
-statement      = data_stmt
-               | features_stmt
-               | target_stmt
-               | split_stmt
-               | model_stmt
-               | train_stmt
-               | predict_stmt
-               | evaluate_stmt ;
-
-
-(* ---------- statements ---------- *)
-
-data_stmt      = "DATA" , STRING ;                        (* DATA "data/students.csv" *)
-features_stmt  = "FEATURES" , IDENT , { "," , IDENT } ;   (* FEATURES attendance, reading_hours *)
-target_stmt    = "TARGET" , IDENT ;                       (* TARGET performance *)
-split_stmt     = "SPLIT" , expr ;                         (* SPLIT 0.1 * 2 *)
-model_stmt     = "MODEL" , IDENT ,                        (* MODEL DECISION_TREE (max_depth = 2 + 1) *)
-                 [ "(" , param , { "," , param } , ")" ] ;
+data_stmt      = "DATA" , STRING ;
+features_stmt  = "FEATURES" , IDENT , { "," , IDENT } ;
+target_stmt    = "TARGET" , IDENT ;
+split_stmt     = "SPLIT" , expr ;
+model_stmt     = "MODEL" , IDENT , [ "(" , param , { "," , param } , ")" ] ;
 param          = IDENT , "=" , expr ;
-train_stmt     = "TRAIN" ;
-predict_stmt   = "PREDICT" ;
-evaluate_stmt  = "EVALUATE" ;
-
-
-(* ---------- arithmetic expressions ----------
-   Two levels give the usual precedence: * and / bind tighter than + and -.
-   All operators are left-associative: 8 - 2 - 1 means (8 - 2) - 1. *)
 
 expr           = term , { ( "+" | "-" ) , term } ;
 term           = factor , { ( "*" | "/" ) , factor } ;
-factor         = NUMBER
-               | "(" , expr , ")" ;
+factor         = NUMBER | "(" , expr , ")" ;
 
-
-(* ---------- lexical rules (handled by the lexer) ---------- *)
-
-IDENT          = letter , { letter | digit | "_" } ;      (* keywords are reserved *)
+IDENT          = letter , { letter | digit | "_" } ;
 NUMBER         = digit , { digit } , [ "." , digit , { digit } ] ;
 STRING         = '"' , { character - ( '"' | newline ) } , '"' ;
-NL             = newline , { newline } ;                  (* blank lines allowed *)
+NL             = newline , { newline } ;
 
-letter         = "A" | ... | "Z" | "a" | ... | "z" ;
-digit          = "0" | ... | "9" ;
-
-(* Ignored by the lexer:
-     whitespace   spaces and tabs between tokens
-     comment      "#" followed by anything up to the end of the line *)
-
-(* Reserved keywords (case-sensitive, always upper case):
-     START  END  DATA  FEATURES  TARGET  SPLIT  MODEL  TRAIN  PREDICT  EVALUATE
-
-   Model names are ordinary IDENTs (e.g. DECISION_TREE). Whether a model is
-   supported is a semantic check, so new models need no grammar change.
-   Supported: DECISION_TREE, LOGISTIC_REGRESSION *)
+(* Ignored: spaces, tabs, and "#" comments to end of line.
+   Keywords: START END DATA FEATURES TARGET SPLIT MODEL TRAIN PREDICT EVALUATE *)
