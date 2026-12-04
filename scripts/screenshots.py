@@ -80,10 +80,17 @@ def run(command: str, cwd: Path) -> list[tuple[str, str]]:
     argv = command.split()
     if argv[0] == "python":
         argv[0] = sys.executable
-    env = {**os.environ, "PYTHONPATH": str(ROOT), "NO_COLOR": "1", "COLUMNS": "100"}
-    result = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True)
-    lines = [("out", l) for l in result.stdout.rstrip("\n").splitlines()]
-    lines += [("err", l) for l in result.stderr.rstrip("\n").splitlines()]
+    env = {**os.environ, "PYTHONPATH": str(ROOT), "NO_COLOR": "1", "COLUMNS": "100",
+           "PYTHONUNBUFFERED": "1"}
+    result = subprocess.run(argv, cwd=cwd, env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True)
+    lines, in_error = [], False
+    for line in result.stdout.rstrip("\n").splitlines():
+        if " error" in line.split(":")[0] or line.startswith("error:"):
+            in_error = True
+        elif not line.lstrip().split("|")[0].strip().isdigit() and not line.strip().startswith("|"):
+            in_error = False
+        lines.append(("err" if in_error else "out", line))
     return lines
 
 
