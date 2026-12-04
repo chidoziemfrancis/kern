@@ -73,15 +73,20 @@
 ## 4.8 Python Code Generation
 
 > **Moses — write:** how each IR instruction becomes Python statements.
+> Listing 4.1 is the complete program generated from
+> `examples/valid_decision_tree.mml` (Figure 4.1).
 
-![Figure 4.10: Generated Python program](../screenshots/backend-python.png){width=95%}
+**Listing 4.1:** Generated Python program (`sample-generated.py`)
+
+```{.python include="sample-generated.py"}
+```
 
 ## 4.9 System Execution
 
-> **Moses — write:** walk through Figure 4.11 line by line: dataset
+> **Moses — write:** walk through Figure 4.10 line by line: dataset
 > loading, feature selection, training, prediction and accuracy evaluation.
 
-![Figure 4.11: Execution of the generated program](../screenshots/backend-run.png){width=90%}
+![Figure 4.10: Execution of the generated program](../screenshots/backend-run.png){width=90%}
 
 ## 4.10 System Testing and Results
 
@@ -96,12 +101,12 @@
 | 5 | Valid dataset and features | Successful execution | Ran; accuracy 91.67% |
 | 6 | Missing CSV file | Runtime error | Runtime error: FileNotFoundError |
 
-![Figure 4.12: Test 2, syntax error for a missing START keyword](../screenshots/2026-12-04-parser-error.png){width=90%}
+![Figure 4.11: Test 2, syntax error for a missing START keyword](../screenshots/2026-12-04-parser-error.png){width=90%}
 
-![Figure 4.13: Test 6, runtime error for a missing CSV file](../screenshots/backend-runtime-error.png){width=95%}
+![Figure 4.12: Test 6, runtime error for a missing CSV file](../screenshots/backend-runtime-error.png){width=95%}
 
-![Figure 4.14: Automated test results](../screenshots/tests.png){width=90%}
+![Figure 4.13: Automated test results](../screenshots/tests.png){width=90%}
 
 > **Write:** explain the observed results. Tests 3 and 4 are shown in
-> Figures 4.5 and 4.6, and test 5 in Figure 4.11. Figure 4.14 shows the
+> Figures 4.5 and 4.6, and test 5 in Figure 4.10. Figure 4.13 shows the
 > automated suite: 141 tests, all passing.
