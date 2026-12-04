@@ -16,3 +16,6 @@ venv/
 # OS / editor
 .DS_Store
 .vscode/
+
+# Built term paper (rebuild with docs/paper/build.sh)
+docs/paper/term-paper.docx
