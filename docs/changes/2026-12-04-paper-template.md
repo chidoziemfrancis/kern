@@ -1,7 +1,7 @@
 # Term paper template
 
 **Author:** Dozie  **Area:** docs
-**Branch / PR:** docs/paper / #<number>
+**Branch / PR:** docs/paper / #8
 
 ## What changed
 Added `docs/paper/`, the term paper as one Markdown file per chapter, plus
