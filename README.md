@@ -23,16 +23,32 @@ END
   <img src="docs/diagrams/architecture.png" alt="MiniML compiler architecture: source program, lexical analyser, syntax analyser, semantic analyser with symbol table, intermediate code generator, code optimizer, Python code generator, generated Python program, execution and output" width="520">
 </p>
 
-The editable source is
-[docs/diagrams/architecture.excalidraw](docs/diagrams/architecture.excalidraw).
-Open it at [excalidraw.com](https://excalidraw.com).
-
 All stages are written by the team. The compiler does not use any parser
 library. scikit-learn is used only by the generated Python code.
 
 **Scope:** loading a CSV dataset, choosing features and a target, two models
 (Decision Tree and Logistic Regression), training, prediction and accuracy
 evaluation.
+
+## Compilation flow
+
+The compiler runs the stages in order and checks for errors after each one.
+The first error stops compilation and is reported with its line and column
+(exit code 1). If there are no errors, the compiler writes the Python file and,
+with `--run`, executes it (exit code 0).
+
+<details>
+<summary><b>Show the full flowchart</b></summary>
+<br>
+<p align="center">
+  <img src="docs/diagrams/flowchart.png" alt="MiniML compilation flowchart: read the source file, then lexical, syntax and semantic analysis, each followed by an error check that reports the error and stops with exit code 1; then generate intermediate code, optimize, generate and write Python, and optionally run it, with a runtime error check before printing predictions and accuracy" width="460">
+</p>
+</details>
+
+Both diagrams were drawn in Excalidraw. The editable sources are
+[architecture.excalidraw](docs/diagrams/architecture.excalidraw) and
+[compilation-flowchart.excalidraw](docs/diagrams/compilation-flowchart.excalidraw);
+open them at [excalidraw.com](https://excalidraw.com).
 
 ## Project layout
 
