@@ -64,6 +64,7 @@ open them at [excalidraw.com](https://excalidraw.com).
 | `output/` | Generated Python files (not committed) | Generated |
 | `tests/` | Tests matching the term paper's test table (section 4.10) | Both |
 | `docs/` | Grammar, diagrams, screenshots and change notes for the report | Both |
+| `scripts/screenshots.py` | Regenerates the screenshots in `docs/screenshots/` | Both |
 
 ## Contributing
 

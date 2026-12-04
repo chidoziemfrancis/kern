@@ -69,9 +69,22 @@ A short explanation, enough for someone to write it up in the report.
 The command to run and what output to expect.
 
 ## Evidence
-Screenshots saved in docs/screenshots/, named <date>-<topic>.png, e.g.
-docs/screenshots/2026-12-05-lexer-tokens.png
+Links to the screenshots in docs/screenshots/, named <date>-<topic>.png,
+e.g. docs/screenshots/2026-12-05-lexer-tokens.png
 ```
+
+**Screenshots are generated, not taken by hand.** Add an entry for your
+command to the `SHOTS` list in `scripts/screenshots.py`, then run:
+
+```
+python scripts/screenshots.py            # regenerate all screenshots
+python scripts/screenshots.py optimizer  # only those whose name contains "optimizer"
+```
+
+The script runs each command for real and saves its output as a
+terminal-style image. Rerun it whenever the output changes, so the
+screenshots always match the code. The backend entries are already in the
+list; they are skipped until the backend is written.
 
 **Where other documents go:**
 
@@ -89,5 +102,5 @@ Name files in lowercase with hyphens and a date prefix, so they sort in order.
 - [ ] Your change stays inside your own area, or the other owner has agreed to it
 - [ ] The tests pass: `pytest`
 - [ ] You added a change note in `docs/changes/`
-- [ ] Any screenshots are saved in `docs/screenshots/`
+- [ ] Screenshots are regenerated with `python scripts/screenshots.py`
 - [ ] No generated files, datasets you didn't mean to add, or `.venv/` are included
