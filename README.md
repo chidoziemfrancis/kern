@@ -64,3 +64,29 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## Usage
+
+Run from the project folder. CSV paths are relative to it.
+
+```
+python -m miniml examples/valid_decision_tree.mml          # compile to output/valid_decision_tree.py
+python -m miniml examples/valid_decision_tree.mml --run    # compile and run
+python -m miniml examples/valid_decision_tree.mml -o my.py # choose the output file
+```
+
+To see what a single stage produces, add `--stage`:
+
+| Stage | Shows |
+|---|---|
+| `tokens` | the lexer's tokens |
+| `ast` | the syntax tree |
+| `symbols` | the symbol table and any warnings |
+| `ir` | the intermediate code |
+| `opt` | the intermediate code after optimization |
+| `py` | the generated Python |
+
+Exit codes: `0` success, `1` compile or runtime error, `2` wrong command-line
+arguments, `3` a backend stage that hasn't been written yet.
+
+Run the tests with `python -m pytest -q`.
