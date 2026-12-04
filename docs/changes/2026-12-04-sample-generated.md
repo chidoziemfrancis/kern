@@ -1,7 +1,7 @@
 # Sample generated Python file
 
 **Author:** Dozie  **Area:** docs
-**Branch / PR:** docs/sample-generated / #<number>
+**Branch / PR:** docs/sample-generated / #10
 
 ## What changed
 Added `docs/paper/sample-generated.py`, the Python program the compiler
