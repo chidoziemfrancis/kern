@@ -1,7 +1,7 @@
 # Phase 0: language design and shared contract
 
 **Author:** Dozie  **Area:** shared
-**Branch / PR:** shared/contract / #<number>
+**Branch / PR:** shared/contract / #1
 
 ## What changed
 Defined the MiniML language (grammar and example programs), the data passed
