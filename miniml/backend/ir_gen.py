@@ -57,15 +57,31 @@ def generate_ir(program: Program, table: SymbolTable) -> list[Instr]:
             case EvaluateStmt():
                 ir.append(Instr(Op.EVALUATE))
 
-    if not any(instr.op is Op.SPLIT for instr in ir):
-        ir.insert(_split_slot(ir), Instr(Op.SPLIT, (DEFAULT_TEST_SIZE,)))
-
+    split = next((i for i in ir if i.op is Op.SPLIT), None)
+    if split is None:
+        split = Instr(Op.SPLIT, (DEFAULT_TEST_SIZE,))
+        ir.insert(_first(ir, Op.FIT, default=len(ir)), split)
+    _move_after_data_ready(ir, split)
     return ir
 
 
-def _split_slot(ir: list[Instr]) -> int:
-    """Index where a default SPLIT belongs: just before the first FIT."""
-    for i, instr in enumerate(ir):
-        if instr.op is Op.FIT:
-            return i
-    return len(ir)
+DATA_OPS = (Op.LOAD_CSV, Op.SELECT_FEATURES, Op.SELECT_TARGET)
+
+
+def _first(ir: list[Instr], op: Op, default: int) -> int:
+    return next((i for i, instr in enumerate(ir) if instr.op is op), default)
+
+
+def _move_after_data_ready(ir: list[Instr], split: Instr) -> None:
+    """SPLIT needs X and y, so it must come after LOAD_CSV and both SELECTs.
+
+    The semantic analyser allows SPLIT anywhere before TRAIN (even before
+    DATA), so a SPLIT written early is moved down to just after the data is
+    ready. Its position relative to FIT is unaffected, because TRAIN already
+    requires DATA, FEATURES and TARGET.
+    """
+    ready = max((i for i, instr in enumerate(ir) if instr.op in DATA_OPS), default=-1)
+    index = ir.index(split)
+    if index < ready:
+        ir.pop(index)
+        ir.insert(ready, split)

@@ -117,3 +117,26 @@ def test_optimizer_leaves_other_instructions_untouched():
         Instr(Op.EVALUATE),
     ]
     assert optimize(ir) == ir
+
+
+def test_ir_gen_moves_early_split_after_data_is_ready():
+    program = Program([
+        SplitStmt(Number(0.25)),
+        DataStmt("data.csv"),
+        TargetStmt("y"),
+        ModelStmt("DECISION_TREE"),
+        FeaturesStmt(["a"]),
+        TrainStmt(),
+    ])
+    assert [i.op for i in generate_ir(program, SymbolTable())] == [
+        Op.LOAD_CSV, Op.SELECT_TARGET, Op.INIT_MODEL, Op.SELECT_FEATURES,
+        Op.SPLIT, Op.FIT,
+    ]
+
+
+def test_ir_gen_keeps_split_written_after_data():
+    program = Program([
+        DataStmt("data.csv"), FeaturesStmt(["a"]), TargetStmt("y"),
+        ModelStmt("DECISION_TREE"), SplitStmt(Number(0.3)), TrainStmt(),
+    ])
+    assert [i.op for i in generate_ir(program, SymbolTable())][3:5] == [Op.INIT_MODEL, Op.SPLIT]
