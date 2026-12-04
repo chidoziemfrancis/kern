@@ -1,0 +1,11 @@
+# Predict student performance with a decision tree
+START
+DATA "data/students.csv"
+FEATURES attendance, reading_hours
+TARGET performance
+SPLIT 0.1 * 2                        # folded to 0.2 by the optimizer
+MODEL DECISION_TREE (max_depth = 2 + 1)
+TRAIN
+PREDICT
+EVALUATE
+END

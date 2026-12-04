@@ -1,0 +1,10 @@
+# Expected: compiles, then fails at runtime, file does not exist
+START
+DATA "data/does_not_exist.csv"
+FEATURES attendance, reading_hours
+TARGET performance
+MODEL DECISION_TREE
+TRAIN
+PREDICT
+EVALUATE
+END

@@ -1,0 +1,8 @@
+# Expected: semantic error, NEURAL_NET is not a supported model
+START
+DATA "data/students.csv"
+FEATURES attendance, reading_hours
+TARGET performance
+MODEL NEURAL_NET
+TRAIN
+END

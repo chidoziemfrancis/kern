@@ -1,0 +1,7 @@
+# Expected: syntax error, START keyword missing
+DATA "data/students.csv"
+FEATURES attendance, reading_hours
+TARGET performance
+MODEL DECISION_TREE
+TRAIN
+END
