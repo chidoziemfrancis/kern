@@ -1,0 +1,25 @@
+(* MiniML grammar. Statement order is checked by the semantic analyser. *)
+
+program        = { NL } , "START" , NL , { statement , NL } , "END" , { NL } ;
+
+statement      = data_stmt | features_stmt | target_stmt | split_stmt
+               | model_stmt | "TRAIN" | "PREDICT" | "EVALUATE" ;
+
+data_stmt      = "DATA" , STRING ;
+features_stmt  = "FEATURES" , IDENT , { "," , IDENT } ;
+target_stmt    = "TARGET" , IDENT ;
+split_stmt     = "SPLIT" , expr ;
+model_stmt     = "MODEL" , IDENT , [ "(" , param , { "," , param } , ")" ] ;
+param          = IDENT , "=" , expr ;
+
+expr           = term , { ( "+" | "-" ) , term } ;
+term           = factor , { ( "*" | "/" ) , factor } ;
+factor         = NUMBER | "(" , expr , ")" ;
+
+IDENT          = letter , { letter | digit | "_" } ;
+NUMBER         = digit , { digit } , [ "." , digit , { digit } ] ;
+STRING         = '"' , { character - ( '"' | newline ) } , '"' ;
+NL             = newline , { newline } ;
+
+(* Ignored: spaces, tabs, and "#" comments to end of line.
+   Keywords: START END DATA FEATURES TARGET SPLIT MODEL TRAIN PREDICT EVALUATE *)

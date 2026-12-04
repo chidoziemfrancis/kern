@@ -1,0 +1,10 @@
+# Same task with logistic regression and the default 20% test split
+START
+DATA "data/students.csv"
+FEATURES attendance, reading_hours
+TARGET performance
+MODEL LOGISTIC_REGRESSION (max_iter = 200)
+TRAIN
+PREDICT
+EVALUATE
+END

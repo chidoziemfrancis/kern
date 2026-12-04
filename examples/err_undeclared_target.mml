@@ -1,0 +1,9 @@
+# Expected: semantic error, TRAIN used with no TARGET declared
+START
+DATA "data/students.csv"
+FEATURES attendance, reading_hours
+MODEL DECISION_TREE
+TRAIN
+PREDICT
+EVALUATE
+END
