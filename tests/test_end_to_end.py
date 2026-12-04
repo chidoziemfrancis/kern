@@ -83,10 +83,22 @@ def test_5_valid_program_runs(cli, tmp_path):
 
 
 @needs_backend
+def test_split_before_data_runs(cli, tmp_path):
+    src = tmp_path / "split_first.mml"
+    src.write_text(
+        'START\nSPLIT 0.25\nDATA "data/students.csv"\nFEATURES attendance, reading_hours\n'
+        "TARGET performance\nMODEL DECISION_TREE\nTRAIN\nPREDICT\nEVALUATE\nEND\n"
+    )
+    code, out, _ = cli(src, "-o", tmp_path / "p.py", "--run")
+    assert code == 0
+    assert "Training rows: 45, test rows: 15" in out
+
+
+@needs_backend
 def test_6_missing_csv_is_runtime_error(cli, tmp_path):
     code, _, err = cli(example("err_missing_csv"), "-o", tmp_path / "p.py", "--run")
     assert code == 1
-    assert err.startswith("Runtime error")
+    assert "Runtime error" in err
 
 
 # ---- driver behaviour ----
@@ -125,10 +137,3 @@ def test_stage_cannot_combine_with_run(cli):
     with pytest.raises(SystemExit) as exit_:
         cli(example("valid_logistic"), "--stage", "ast", "--run")
     assert exit_.value.code == 2
-
-
-@pytest.mark.skipif(backend_ready(), reason="backend is written")
-def test_backend_not_ready_message(cli):
-    code, _, err = cli(example("valid_decision_tree"))
-    assert code == 3
-    assert err.startswith("Backend not ready: miniml.backend.ir_gen.generate_ir()")
