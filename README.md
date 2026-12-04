@@ -17,12 +17,15 @@ EVALUATE
 END
 ```
 
-## Compiler stages
+## Architecture
 
-```
-source (.mml) → lexer → parser → semantic analysis + symbol table
-              → intermediate code → optimizer → Python code → execution
-```
+<p align="center">
+  <img src="docs/diagrams/architecture.png" alt="MiniML compiler architecture: source program, lexical analyser, syntax analyser, semantic analyser with symbol table, intermediate code generator, code optimizer, Python code generator, generated Python program, execution and output" width="520">
+</p>
+
+The editable source is
+[docs/diagrams/architecture.excalidraw](docs/diagrams/architecture.excalidraw).
+Open it at [excalidraw.com](https://excalidraw.com).
 
 All stages are written by the team. The compiler does not use any parser
 library. scikit-learn is used only by the generated Python code.
