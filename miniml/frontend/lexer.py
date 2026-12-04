@@ -64,10 +64,12 @@ def main(argv: list[str]) -> int:
     except LexError as e:
         print(e, file=sys.stderr)
         return 1
-    print(f"{'POS':<7} {'TYPE':<10} LEXEME")
-    for token in tokens:
-        print(token)
+    print(format_tokens(tokens))
     return 0
+
+
+def format_tokens(tokens: list[Token]) -> str:
+    return "\n".join([f"{'POS':<7} {'TYPE':<10} LEXEME"] + [str(t) for t in tokens])
 
 
 if __name__ == "__main__":
