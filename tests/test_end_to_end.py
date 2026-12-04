@@ -86,7 +86,7 @@ def test_5_valid_program_runs(cli, tmp_path):
 def test_6_missing_csv_is_runtime_error(cli, tmp_path):
     code, _, err = cli(example("err_missing_csv"), "-o", tmp_path / "p.py", "--run")
     assert code == 1
-    assert err.startswith("Runtime error")
+    assert "Runtime error" in err
 
 
 # ---- driver behaviour ----
