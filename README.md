@@ -17,12 +17,11 @@ EVALUATE
 END
 ```
 
-## Compiler stages
+## Architecture
 
-```
-source (.mml) → lexer → parser → semantic analysis + symbol table
-              → intermediate code → optimizer → Python code → execution
-```
+<p align="center">
+  <img src="docs/diagrams/architecture.png" alt="MiniML compiler architecture: source program, lexical analyser, syntax analyser, semantic analyser with symbol table, intermediate code generator, code optimizer, Python code generator, generated Python program, execution and output" width="520">
+</p>
 
 All stages are written by the team. The compiler does not use any parser
 library. scikit-learn is used only by the generated Python code.
@@ -30,6 +29,26 @@ library. scikit-learn is used only by the generated Python code.
 **Scope:** loading a CSV dataset, choosing features and a target, two models
 (Decision Tree and Logistic Regression), training, prediction and accuracy
 evaluation.
+
+## Compilation flow
+
+The compiler runs the stages in order and checks for errors after each one.
+The first error stops compilation and is reported with its line and column
+(exit code 1). If there are no errors, the compiler writes the Python file and,
+with `--run`, executes it (exit code 0).
+
+<details>
+<summary><b>Show the full flowchart</b></summary>
+<br>
+<p align="center">
+  <img src="docs/diagrams/flowchart.png" alt="MiniML compilation flowchart: read the source file, then lexical, syntax and semantic analysis, each followed by an error check that reports the error and stops with exit code 1; then generate intermediate code, optimize, generate and write Python, and optionally run it, with a runtime error check before printing predictions and accuracy" width="460">
+</p>
+</details>
+
+Both diagrams were drawn in Excalidraw. The editable sources are
+[architecture.excalidraw](docs/diagrams/architecture.excalidraw) and
+[compilation-flowchart.excalidraw](docs/diagrams/compilation-flowchart.excalidraw);
+open them at [excalidraw.com](https://excalidraw.com).
 
 ## Project layout
 
@@ -45,6 +64,8 @@ evaluation.
 | `output/` | Generated Python files (not committed) | Generated |
 | `tests/` | Tests matching the term paper's test table (section 4.10) | Both |
 | `docs/` | Grammar, diagrams, screenshots and change notes for the report | Both |
+| `docs/paper/` | The term paper: one Markdown file per chapter, built into Word | Both |
+| `scripts/screenshots.py` | Regenerates the screenshots in `docs/screenshots/` | Both |
 
 ## Contributing
 
@@ -90,3 +111,17 @@ Exit codes: `0` success, `1` compile or runtime error, `2` wrong command-line
 arguments, `3` a backend stage that hasn't been written yet.
 
 Run the tests with `python -m pytest -q`.
+
+## Term paper
+
+The paper is written in Markdown in [docs/paper/](docs/paper/), one file per
+chapter, and built into a formatted Word document (Times New Roman 12pt,
+1.5 line spacing, A4, page numbers, chapters on new pages):
+
+```
+docs/paper/build.sh        # needs pandoc; writes docs/paper/term-paper.docx
+```
+
+Replace each `> **Write:**` note with real text. Diagrams and screenshots are
+pulled in automatically. In Word, right-click the table of contents and choose
+**Update Field** to fill in the page numbers.
