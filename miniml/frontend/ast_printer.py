@@ -37,6 +37,23 @@ def children(node) -> list[tuple[str, object]]:
             return []
 
 
+PRECEDENCE = {"+": 1, "-": 1, "*": 2, "/": 2}
+
+
+def expr_text(expr) -> str:
+    if isinstance(expr, Number):
+        return str(expr.value)
+    p = PRECEDENCE[expr.op]
+    left, right = expr_text(expr.left), expr_text(expr.right)
+    if isinstance(expr.left, BinOp) and PRECEDENCE[expr.left.op] < p:
+        left = f"({left})"
+    if isinstance(expr.right, BinOp) and (
+        PRECEDENCE[expr.right.op] < p or (PRECEDENCE[expr.right.op] == p and expr.op in "-/")
+    ):
+        right = f"({right})"
+    return f"{left} {expr.op} {right}"
+
+
 def format_ast(node) -> str:
     lines = [label(node)]
 
