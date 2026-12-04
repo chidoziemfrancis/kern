@@ -64,6 +64,7 @@ open them at [excalidraw.com](https://excalidraw.com).
 | `output/` | Generated Python files (not committed) | Generated |
 | `tests/` | Tests matching the term paper's test table (section 4.10) | Both |
 | `docs/` | Grammar, diagrams, screenshots and change notes for the report | Both |
+| `docs/paper/` | The term paper: one Markdown file per chapter, built into Word | Both |
 | `scripts/screenshots.py` | Regenerates the screenshots in `docs/screenshots/` | Both |
 
 ## Contributing
@@ -110,3 +111,17 @@ Exit codes: `0` success, `1` compile or runtime error, `2` wrong command-line
 arguments, `3` a backend stage that hasn't been written yet.
 
 Run the tests with `python -m pytest -q`.
+
+## Term paper
+
+The paper is written in Markdown in [docs/paper/](docs/paper/), one file per
+chapter, and built into a formatted Word document (Times New Roman 12pt,
+1.5 line spacing, A4, page numbers, chapters on new pages):
+
+```
+docs/paper/build.sh        # needs pandoc; writes docs/paper/term-paper.docx
+```
+
+Replace each `> **Write:**` note with real text. Diagrams and screenshots are
+pulled in automatically. In Word, right-click the table of contents and choose
+**Update Field** to fill in the page numbers.
