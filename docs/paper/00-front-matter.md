@@ -1,4 +1,6 @@
 ::: {custom-style="Title Page"}
+![](babcock-logo.jpg){width=1.2in}
+
 BABCOCK UNIVERSITY, ILISHAN-REMO
 
 SCHOOL OF COMPUTING
