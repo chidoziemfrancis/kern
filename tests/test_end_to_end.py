@@ -137,10 +137,3 @@ def test_stage_cannot_combine_with_run(cli):
     with pytest.raises(SystemExit) as exit_:
         cli(example("valid_logistic"), "--stage", "ast", "--run")
     assert exit_.value.code == 2
-
-
-@pytest.mark.skipif(backend_ready(), reason="backend is written")
-def test_backend_not_ready_message(cli):
-    code, _, err = cli(example("valid_decision_tree"))
-    assert code == 3
-    assert err.startswith("Backend not ready: miniml.backend.ir_gen.generate_ir()")
