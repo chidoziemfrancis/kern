@@ -1,7 +1,7 @@
 # Screenshot generator
 
 **Author:** Dozie  **Area:** docs
-**Branch / PR:** docs/screenshots / #<number>
+**Branch / PR:** docs/screenshots / #7
 
 ## What changed
 Added `scripts/screenshots.py`, which runs each compiler command and saves
