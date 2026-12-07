@@ -25,8 +25,12 @@ DESIGN AND IMPLEMENTATION OF A MINI DOMAIN-SPECIFIC COMPILER FOR MACHINE LEARNIN
 | S/N | Name | Matric No. |
 |:---:|---|---|
 | 1 | Offor Chidoziem Francis | 23/2077 |
-| 2 | Moses [surname] | [matric no.] |
+| 2 | Ogunyemi Oyetola Moses | 23/2537 |
 | 3 | Ogundeji Abiola Emmanuel | 23/2411 |
+| 4 | Ogunleye Olamilekan Samuel | 23/0332 |
+| 5 | Ogidinta Marvelous Ezinwa | 23/1056 |
+| 6 | Oguntunde-Kayode Praise | 23/2335 |
+
 
 ::: {custom-style="Title Page"}
 &nbsp;

@@ -1,6 +1,5 @@
 # REFERENCES
 
-<!-- APA 7th edition: alphabetical by first author's surname, hanging indent (Word: Paragraph → Special → Hanging). Keep only the works you actually cite. The first three are suggested textbooks for the required 3-textbook review. -->
 
 Aho, A. V., Lam, M. S., Sethi, R., & Ullman, J. D. (2006). *Compilers:
 Principles, techniques, and tools* (2nd ed.). Addison-Wesley.
