@@ -115,13 +115,16 @@ Run the tests with `python -m pytest -q`.
 ## Term paper
 
 The paper is written in Markdown in [docs/paper/](docs/paper/), one file per
-chapter, and built into a formatted Word document (Times New Roman 12pt,
-1.5 line spacing, A4, page numbers, chapters on new pages):
+chapter, and built into an A4 Word document with numbered pages and chapters
+starting on new pages:
 
 ```
 docs/paper/build.sh        # needs pandoc; writes docs/paper/term-paper.docx
 ```
 
-Replace each `> **Write:**` note with real text. Diagrams and screenshots are
-pulled in automatically. In Word, right-click the table of contents and choose
-**Update Field** to fill in the page numbers.
+The build includes diagrams, screenshots and the generated Python listing.
+The table of contents uses the verified page numbers in
+[`contents-pages.tsv`](docs/paper/contents-pages.tsv). If you edit the Word
+file, right-click the contents and choose **Update Field**. If you edit the
+Markdown, check the pagination of the rebuilt document and update the TSV
+before publishing a new copy.

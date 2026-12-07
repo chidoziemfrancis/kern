@@ -25,3 +25,4 @@ venv/
 
 # Built term paper (rebuild with docs/paper/build.sh)
 docs/paper/term-paper.docx
+docs/paper/term-paper.pdf
