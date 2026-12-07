@@ -17,5 +17,11 @@ venv/
 .DS_Store
 .vscode/
 
+# Word temp files
+~$*
+
+# Playwright MCP
+.playwright-mcp/
+
 # Built term paper (rebuild with docs/paper/build.sh)
 docs/paper/term-paper.docx
