@@ -1,7 +1,5 @@
 # CHAPTER TWO: LITERATURE REVIEW
 
-<!-- Target: 3 pages. The brief requires reviewing 3 textbooks. -->
-
 ## 2.1 Introduction to Compiler Construction
 
 Compiler construction is one of the foundational areas of computer science.
@@ -14,6 +12,30 @@ highlighters and tools that read configuration files. Studying compilers
 therefore teaches how languages are defined precisely and how a large
 program can be built as a sequence of small, well-understood
 transformations (Aho et al., 2006; Cooper & Torczon, 2022).
+
+### 2.1.1 Review of Three Textbooks
+
+**Aho et al. (2006), *Compilers: Principles, Techniques, and Tools*.**
+This textbook explains how regular expressions define tokens, grammars
+specify valid syntax, and semantic analysis checks properties that the
+grammar alone cannot enforce. MiniML uses these distinctions: a missing
+`START` is a syntax error, whereas training without a `TARGET` is a
+semantic error even though `TRAIN` is itself a valid statement. MiniML
+retains the separation of phases without needing a parser generator.
+
+**Cooper and Torczon (2022), *Engineering a Compiler*.** The book treats
+intermediate representation as an engineering choice: its form should suit
+the analyses and transformations the compiler needs. MiniML's operations
+are sequential, so a flat list of instructions is sufficient. The
+optimiser can fold settings such as `2 + 1` before the backend emits Python,
+without the control-flow representations needed for branching programs.
+
+**Nystrom (2021), *Crafting Interpreters*.** The book demonstrates how to
+build a scanner and a recursive-descent parser by hand and how to express
+operator precedence in a grammar. MiniML applies that approach to model
+settings and test-split expressions, where multiplication binds more
+strongly than addition. Unlike the interpreter in the book, MiniML lowers
+the tree to an intermediate form and produces Python source for execution.
 
 ## 2.2 Overview of Compiler Architecture
 
@@ -104,9 +126,8 @@ the team's own work.
 The technologies described above are powerful, but they leave a gap for a
 beginner. To train even a simple model, a student must first learn Python,
 then learn the APIs of pandas and scikit-learn, and then write the same
-boilerplate for every new dataset. Existing tools do not close this gap:
-general-purpose languages are too broad, and graphical machine-learning
-tools hide the compilation process entirely. MiniML fills the gap by
-offering a tiny declarative language for the most common task — classifying
-tabular data — whose compilation is fully visible, stage by stage, from
-tokens through to generated Python.
+boilerplate for every new dataset. For this course, the gap is not a lack of machine-learning tools; it is the
+need for a small example that both hides repetitive Python setup from the DSL
+user and exposes each translation stage to the compiler student. MiniML
+addresses that teaching need for tabular classification by making the tokens,
+AST, symbol table, intermediate code and generated Python inspectable.
