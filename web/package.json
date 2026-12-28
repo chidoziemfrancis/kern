@@ -1,0 +1,26 @@
+{
+  "name": "kern-tutorial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "mkdir -p public/images && cp ../docs/diagrams/architecture.png public/images/",
+    "dev": "next dev",
+    "prebuild": "mkdir -p public/images && cp ../docs/diagrams/architecture.png public/images/",
+    "build": "next build"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans": "^6.0.1",
+    "@fontsource-variable/noto-sans-mono": "^6.0.1",
+    "marked": "^18.4.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}
