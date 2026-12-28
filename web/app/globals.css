@@ -1,0 +1,279 @@
+:root {
+  --font-body: "Noto Sans Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-code: "Noto Sans Mono Variable", Menlo, Consolas, monospace;
+
+  --paper: #fff;
+  --heading: #222;
+  --text: #333;
+  --link: #267cb9;
+  --link-hover: #069;
+  --line: #e5e5e5;
+  --code-paper: #f8f8f8;
+
+  --code-background: var(--code-paper);
+  --code-foreground: #333;
+  --code-token-comment: #6e6e64;
+  --code-token-keyword: #222;
+  --code-token-string: #b8113a;
+  --code-token-string-expression: #b8113a;
+  --code-token-constant: #007a7a;
+  --code-token-function: #900;
+  --code-token-parameter: #333;
+  --code-token-punctuation: #333;
+  --code-token-link: #267cb9;
+
+  --edge: 50px;
+  --space: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: var(--edge);
+  background: var(--paper);
+  color: var(--text);
+  font: 14px/1.5 var(--font-body);
+}
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 270px 500px;
+  justify-content: space-between;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* The header and footer share the left column and stay put while the text scrolls. */
+header,
+footer {
+  position: sticky;
+  grid-area: 1 / 1;
+}
+
+header {
+  top: var(--edge);
+  align-self: start;
+}
+
+footer {
+  bottom: var(--edge);
+  align-self: end;
+}
+
+footer > :last-child {
+  margin-bottom: 0;
+}
+
+main {
+  grid-area: 1 / 2;
+  min-width: 0;
+  min-height: calc(100vh - 2 * var(--edge));
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title {
+  margin: 0 0 var(--space);
+  color: var(--heading);
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+h1,
+.site-title {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+h4 {
+  font-size: 14px;
+}
+
+p,
+ul,
+ol,
+table,
+pre,
+figure,
+blockquote {
+  margin: 0 0 var(--space);
+}
+
+ul,
+ol {
+  padding-left: 40px;
+}
+
+strong,
+th {
+  color: var(--heading);
+}
+
+small,
+figcaption {
+  font-size: 12px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+code,
+pre {
+  font-family: var(--font-code);
+  font-size: 12px;
+}
+
+:not(pre) > code {
+  color: var(--heading);
+  overflow-wrap: break-word;
+}
+
+pre {
+  padding: 8px 15px;
+  overflow-x: auto;
+  background: var(--code-paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+blockquote {
+  padding-left: var(--space);
+  border-left: 1px solid var(--line);
+  font-style: italic;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+figcaption {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.pager {
+  display: grid;
+  gap: var(--space);
+  margin-bottom: var(--space);
+}
+
+.pager .next {
+  justify-self: end;
+  text-align: right;
+}
+
+.previous::before {
+  content: "< " / "";
+}
+
+.next::after {
+  content: " >" / "";
+}
+
+/* Too short to hold the header and footer together: let the footer scroll. */
+@media (max-height: 480px) {
+  header,
+  footer {
+    position: static;
+  }
+}
+
+@media (max-width: 960px) {
+  .wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 600px;
+  }
+
+  header,
+  main,
+  footer {
+    position: static;
+    grid-area: auto;
+  }
+
+  main {
+    min-height: 0;
+    padding: var(--space) 0;
+    border: solid var(--line);
+    border-width: 1px 0;
+  }
+
+  header {
+    margin-bottom: 0;
+  }
+
+  footer {
+    align-self: start;
+    padding-top: var(--space);
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --edge: 20px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  code,
+  pre {
+    font-size: 13px;
+  }
+
+  ul,
+  ol {
+    padding-left: 24px;
+  }
+}
