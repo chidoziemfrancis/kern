@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Newsletter from "@/app/components/Newsletter";
 import { REPO, TAGLINE, TITLE } from "@/lib/site";
 import "@fontsource-variable/noto-sans";
 import "@fontsource-variable/noto-sans/wght-italic.css";
@@ -25,6 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <p>
               <a href={REPO}>View on GitHub (pull requests welcome)</a>
             </p>
+            <Newsletter />
           </header>
           <main>{children}</main>
           <footer>
