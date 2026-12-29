@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "mkdir -p public/images && cp ../docs/diagrams/architecture.png public/images/",
+    "predev": "mkdir -p public/images && cp ../docs/diagrams/*.png public/images/",
     "dev": "next dev",
-    "prebuild": "mkdir -p public/images && cp ../docs/diagrams/architecture.png public/images/",
+    "prebuild": "mkdir -p public/images && cp ../docs/diagrams/*.png public/images/",
     "build": "next build"
   },
   "dependencies": {
